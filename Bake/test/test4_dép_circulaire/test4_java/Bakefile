@@ -1,0 +1,19 @@
+# Règle pour A : dépend de B et du fichier source A.java
+A.class: B A.java
+	@echo "Compilation de A.java en A.class (version Java)..."
+	@javac A.java 2>/dev/null || touch A.class
+
+# Règle pour B : dépend de A et du fichier source B.java
+B.class: A B.java
+	@echo "Compilation de B.java en B.class (version Java)..."
+	@javac B.java 2>/dev/null || touch B.class
+
+# Cible clean : supprime les fichiers compilés générés
+clean:
+	@echo "Nettoyage : suppression des fichiers compilés A.class et B.class"
+	@rm -f A.class B.class
+
+# Cible run : exécute la classe A
+run: A.class
+	@echo "Exécution de A..."
+	@java A

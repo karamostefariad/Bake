@@ -1,0 +1,11 @@
+prog: prog.c
+	@echo "Compilation de prog.c en prog (version C)..."
+	@gcc -o prog prog.c 2>/dev/null || touch prog
+
+clean:
+	@echo "Nettoyage : suppression du fichier prog"
+	@rm -f prog
+
+run: prog
+	@echo "Exécution de prog..."
+	@./prog

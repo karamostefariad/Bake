@@ -1,0 +1,19 @@
+# Règle pour A : dépend de B et du fichier source A.c
+A: B A.c
+	@echo "Compilation de A.c en A (version C)..."
+	@gcc -o A A.c 2>/dev/null || touch A
+
+# Règle pour B : dépend de A et du fichier source B.c
+B: A B.c
+	@echo "Compilation de B.c en B (version C)..."
+	@gcc -o B B.c 2>/dev/null || touch B
+
+# Cible clean : supprime les exécutables générés
+clean:
+	@echo "Nettoyage : suppression des exécutables A et B"
+	@rm -f A B
+
+# Cible run : exécute la cible A
+run: A
+	@echo "Exécution de A..."
+	@./A

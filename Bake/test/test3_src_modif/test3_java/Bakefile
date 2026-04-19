@@ -1,0 +1,11 @@
+Main.class: Main.java
+	@echo "Recompilation de Main.java en Main.class (version Java, source modifiée)..."
+	@javac Main.java 2>/dev/null || touch Main.class
+
+clean:
+	@echo "Nettoyage : suppression du fichier Main.class"
+	@rm -f Main.class
+
+run: Main.class
+	@echo "Exécution de Main..."
+	@java Main

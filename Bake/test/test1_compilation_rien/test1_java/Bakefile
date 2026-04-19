@@ -1,0 +1,11 @@
+Main.class: Main.java
+	@echo "Compilation de Main.java en Main.class (version Java)..."
+	@javac Main.java 2>/dev/null || touch Main.class
+
+clean:
+	@echo "Nettoyage : suppression du fichier Main.class"
+	@rm -f Main.class
+
+run: Main.class
+	@echo "Exécution de Main..."
+	@java Main
